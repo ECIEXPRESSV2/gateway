@@ -52,7 +52,11 @@ export class ProxyController {
     }
     const { service, targetBase } = resolved;
     const rewritten = rewritePath(service, path);
-
+    this.logger.log({
+      original: path,
+      rewritten,
+      service,
+    });
     // ── Step 3: Public routes — proxy without auth ────────────────────────────
     if (isPublicPath(path, method)) {
       injectPublicHeaders(req as any);
