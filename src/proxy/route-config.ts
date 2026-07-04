@@ -146,9 +146,7 @@ export function rewritePath(service: ServiceName, gatewayPath: string): string {
     return rewriteFulfillmentPath(normalized);
   }
 
-  if (service === 'products') {
-    return normalized;
-  }
+
 
   // Strip the service prefix (e.g. /identity/auth/me → /auth/me)
   const prefixMap: Record<ServiceName, string> = {
