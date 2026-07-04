@@ -53,6 +53,7 @@ export function isPublicPath(path: string, method: string): boolean {
   // Products: health específico
   if ((normalized === '/products/health' || normalized === '/products/health/') && m === 'GET') return true;
   if ((normalized === '/products/health/live' || normalized === '/products/health/ready') && m === 'GET') return true;
+  if (normalized.startsWith('/products/') && normalized.endsWith('/model3d') && m === 'GET') return true;
 
   // Webhook Wompi: público (lo llama Wompi sin token de Firebase)
   // WEBHOOK WOMPI: público, body RAW (no tocar para que la firma SHA256 coincida).
