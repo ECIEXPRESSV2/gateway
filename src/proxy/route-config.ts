@@ -66,6 +66,9 @@ export function isPublicPath(path: string, method: string): boolean {
   // QR de Fulfillment: público, lo consumen correos/WhatsApp sin token
   if (normalized.startsWith('/fulfillment/qr/') && m === 'GET') return true;
 
+  // Imagen de entrega de Fulfillment: pública, la descarga WhatsApp (Meta) sin token
+  if (normalized.startsWith('/fulfillment/delivery/') && m === 'GET') return true;
+
   return false;
 }
 
@@ -176,6 +179,9 @@ function rewriteFulfillmentPath(normalized: string): string {
 
   // /qr/:file — lives outside /api/v1 on purpose
   if (normalized.startsWith(`${prefix}/qr/`)) return normalized; // keep as-is
+
+  // /delivery/:orderId — imagen de entrega, también fuera de /api/v1
+  if (normalized.startsWith(`${prefix}/delivery/`)) return normalized; // keep as-is
 
   // All other routes → /api/v1/fulfillment/<rest>
   if (normalized.startsWith(`${prefix}/`)) {
