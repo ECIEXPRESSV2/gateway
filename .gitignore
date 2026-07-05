@@ -19,3 +19,8 @@ pnpm-debug.log*
 .idea/
 .vscode/
 *.swp
+
+# pnpm-workspace.yaml: config local de pnpm (allowBuilds/onlyBuiltDependencies).
+# No se trackea: en CI el paso `cache: pnpm` corre `pnpm store path` y este archivo
+# lo hace fallar ("packages field missing or empty"). El Docker build ya lo excluye.
+pnpm-workspace.yaml
