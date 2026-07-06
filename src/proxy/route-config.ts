@@ -50,6 +50,9 @@ export function isPublicPath(path: string, method: string): boolean {
     if ((normalized === `${prefix}/health` || normalized === `${prefix}/health/`) && m === 'GET') return true;
   }
 
+  // Catálogo público de tiendas (Identity las marca @Public()): solo lectura, sin token.
+  if (isPublicStorePath(normalized, m)) return true;
+
   // Products: health específico
   if ((normalized === '/products/health' || normalized === '/products/health/') && m === 'GET') return true;
   if ((normalized === '/products/health/live' || normalized === '/products/health/ready') && m === 'GET') return true;
@@ -68,6 +71,33 @@ export function isPublicPath(path: string, method: string): boolean {
 
   // Imagen de entrega de Fulfillment: pública, la descarga WhatsApp (Meta) sin token
   if (normalized.startsWith('/fulfillment/delivery/') && m === 'GET') return true;
+
+  return false;
+}
+
+// Rutas PÚBLICAS del catálogo de tiendas de Identity (marcadas @Public() allá). Son de solo
+// lectura y NO deben requerir token. Se listan con precisión para NO abrir por error las que sí
+// requieren auth: /identity/stores/my, /identity/stores/user/:userId y /identity/stores/:id/closures.
+function isPublicStorePath(normalized: string, m: string): boolean {
+  if (m !== 'GET') return false;
+  if (!normalized.startsWith('/identity/stores')) return false;
+
+  // GET /identity/stores  y  GET /identity/stores/available
+  if (normalized === '/identity/stores') return true;
+  if (normalized === '/identity/stores/available') return true;
+
+  const rest = normalized.slice('/identity/stores/'.length); // "<id>" | "<id>/schedules" | …
+  if (!rest) return false;
+  const segs = rest.split('/');
+  const id = segs[0];
+
+  // Requieren auth: NO son públicas.
+  if (id === 'my' || id === 'user') return false;
+
+  // GET /identity/stores/:id
+  if (segs.length === 1) return true;
+  // GET /identity/stores/:id/{schedules|public|images}
+  if (segs.length === 2 && ['schedules', 'public', 'images'].includes(segs[1])) return true;
 
   return false;
 }
