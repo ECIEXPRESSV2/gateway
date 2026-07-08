@@ -92,7 +92,10 @@ export function injectHeaders(
       break;
 
     case 'reporting':
+      // El centro de monitoreo autoriza por rol (RolesGuard: ADMIN/ANALYST), así que
+      // necesita x-user-role además de x-user-id.
       req.headers['x-user-id'] = identity.userId;
+      req.headers['x-user-role'] = pickEffectiveRole(identity.roles);
       break;
   }
 }
