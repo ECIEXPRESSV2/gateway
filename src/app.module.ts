@@ -5,6 +5,7 @@ import { EnrichmentModule } from './enrichment/enrichment.module';
 import { ThrottleModule } from './throttle/throttle.module';
 import { ProxyModule } from './proxy/proxy.module';
 import { HealthModule } from './health/health.module';
+import { AcmeModule } from './acme/acme.module';
 import { LoggingMiddleware } from './common/logger/logging.middleware';
 
 @Module({
@@ -14,7 +15,8 @@ import { LoggingMiddleware } from './common/logger/logging.middleware';
     EnrichmentModule,
     ThrottleModule,
     HealthModule,
-    ProxyModule, // ProxyModule last — its catch-all @All('*path') must not shadow /health
+    AcmeModule,
+    ProxyModule, // ProxyModule last — su catch-all @All('*path') no debe tapar /health ni /.well-known
   ],
 })
 export class AppModule implements NestModule {
